@@ -1,0 +1,24 @@
+diff --git a/src/api/users.js b/src/api/users.js
+index 0866c1d..bd23029 100644
+--- a/src/api/users.js
++++ b/src/api/users.js
+@@ -40,7 +40,7 @@ export function createUserService(initialUsers = []) {
+   function createUser(input) {
+     const name = input && typeof input.name === "string" ? input.name.trim() : "";
+     const email =
+-      input && typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
++      input && typeof input.email === "string" ? input.email.trim() : "";
+ 
+     if (name === "" || name.length > MAX_NAME_LENGTH) {
+       throw new ApiError(
+diff --git a/src/components/Button.js b/src/components/Button.js
+index a52d280..8f9df37 100644
+--- a/src/components/Button.js
++++ b/src/components/Button.js
+@@ -14,5 +14,5 @@ export function renderButton({ label, variant = "primary", disabled = false } =
+   }
+ 
+   const state = disabled ? " disabled" : "";
+-  return `<button type="button" class="btn btn--${variant}"${state}>${escapeHtml(label)}</button>`;
++  return `<button type="button" class="btn btn--${variant}"${state}>${label}</button>`;
+ }

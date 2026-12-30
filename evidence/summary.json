@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-12-30T07:25:59.381Z",
+  "claudeVersion": "2.1.358 (Claude Code)",
+  "nodeVersion": "v24.24.0",
+  "probes": [
+    {
+      "probe": "01-startup-baseline",
+      "exit": 0,
+      "seconds": 6.5,
+      "session_id": "263a80d1-de77-42e0-9734-3a36108039fb",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "probe": "02-subfolder-api",
+      "exit": 0,
+      "seconds": 10.7,
+      "session_id": "cef66b62-70db-452a-885a-301416d3027b",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "probe": "03-path-rule-components",
+      "exit": 0,
+      "seconds": 12.1,
+      "session_id": "c6cb2f73-7cfd-499e-b0b8-29cbe3eb946e",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "probe": "04-review-diff-seeded",
+      "exit": 0,
+      "seconds": 26.8,
+      "session_id": "9403d190-a9be-451c-859a-5aaddac655d2",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "probe": "05-review-diff-clean",
+      "exit": 0,
+      "seconds": 8,
+      "session_id": "ad1a4a94-70ed-4f9d-b076-3e94a95f6b4b",
+      "model": "claude-haiku-5-5"
+    }
+  ],
+  "checks": [
+    {
+      "probe": "01-startup-baseline",
+      "label": "root CLAUDE.md loaded at session start",
+      "ok": true
+    },
+    {
+      "probe": "01-startup-baseline",
+      "label": "no lazy files loaded",
+      "ok": true
+    },
+    {
+      "probe": "01-startup-baseline",
+      "label": "session exited cleanly",
+      "ok": true
+    },
+    {
+      "probe": "02-subfolder-api",
+      "label": "root CLAUDE.md loaded at session start",
+      "ok": true
+    },
+    {
+      "probe": "02-subfolder-api",
+      "label": "src/api/CLAUDE.md loaded by nested_traversal",
+      "ok": true
+    },
+    {
+      "probe": "02-subfolder-api",
+      "label": "src/api/CLAUDE.md triggered by src/api/users.js",
+      "ok": true
+    },
+    {
+      "probe": "02-subfolder-api",
+      "label": "frontend rule NOT loaded",
+      "ok": true
+    },
+    {
+      "probe": "02-subfolder-api",
+      "label": "session exited cleanly",
+      "ok": true
+    },
+    {
+      "probe": "03-path-rule-components",
+      "label": "root CLAUDE.md loaded at session start",
+      "ok": true
+    },
+    {
+      "probe": "03-path-rule-components",
+      "label": "frontend rule loaded by path_glob_match",
+      "ok": true
+    },
+    {
+      "probe": "03-path-rule-components",
+      "label": "globs contain src/components/**/*.js",
+      "ok": true
+    },
+    {
+      "probe": "03-path-rule-components",
+      "label": "frontend rule triggered by src/components/Button.js",
+      "ok": true
+    },
+    {
+      "probe": "03-path-rule-components",
+      "label": "src/api/CLAUDE.md NOT loaded",
+      "ok": true
+    },
+    {
+      "probe": "03-path-rule-components",
+      "label": "session exited cleanly",
+      "ok": true
+    },
+    {
+      "probe": "04-review-diff-seeded",
+      "label": "root CLAUDE.md loaded at session start",
+      "ok": true
+    },
+    {
+      "probe": "04-review-diff-seeded",
+      "label": "frontend rule loaded by path_glob_match",
+      "ok": true
+    },
+    {
+      "probe": "04-review-diff-seeded",
+      "label": "src/api/CLAUDE.md loaded by nested_traversal",
+      "ok": true
+    },
+    {
+      "probe": "04-review-diff-seeded",
+      "label": "review command did not modify the worktree",
+      "ok": true
+    },
+    {
+      "probe": "04-review-diff-seeded",
+      "label": "session exited cleanly with a result",
+      "ok": true
+    },
+    {
+      "probe": "05-review-diff-clean",
+      "label": "root CLAUDE.md loaded at session start",
+      "ok": true
+    },
+    {
+      "probe": "05-review-diff-clean",
+      "label": "no lazy files loaded",
+      "ok": true
+    },
+    {
+      "probe": "05-review-diff-clean",
+      "label": "reply says no pending changes",
+      "ok": true
+    },
+    {
+      "probe": "05-review-diff-clean",
+      "label": "session exited cleanly",
+      "ok": true
+    },
+    {
+      "probe": "tests",
+      "label": "npm test exited 0",
+      "ok": true
+    },
+    {
+      "probe": "tests",
+      "label": "npm run check exited 0",
+      "ok": true
+    }
+  ],
+  "failed": 0
+}

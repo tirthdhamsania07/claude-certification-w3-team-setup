@@ -1,0 +1,4 @@
+
+> claude-certification-w3-team-setup@1.0.0 check
+> node --check src/api/users.js && node --check src/components/escape.js && node --check src/components/Button.js && node --check src/components/UserCard.js
+

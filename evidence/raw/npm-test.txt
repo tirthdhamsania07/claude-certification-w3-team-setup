@@ -1,0 +1,29 @@
+
+> claude-certification-w3-team-setup@1.0.0 test
+> node --test
+
+✔ listUsers returns seeded users with a count (1.8832ms)
+✔ getUser returns a copy of the requested user (0.3ms)
+✔ getUser throws USER_NOT_FOUND with status 404 for an unknown id (6.0349ms)
+✔ createUser trims the name and lowercases the email (0.426ms)
+✔ createUser rejects a duplicate email regardless of case and spacing (0.302ms)
+✔ createUser rejects invalid names and emails with VALIDATION_ERROR (0.2696ms)
+✔ the seed array is not mutated by the service (0.1314ms)
+✔ renderButton renders a primary button by default (1.2804ms)
+✔ renderButton supports secondary and danger variants (0.3952ms)
+✔ renderButton marks disabled buttons (0.2179ms)
+✔ renderButton escapes HTML in the label (0.2425ms)
+✔ renderButton rejects empty labels, unknown variants and non-boolean disabled (0.7427ms)
+✔ escapeHtml escapes the five HTML-sensitive characters (1.1299ms)
+✔ escapeHtml turns non-string values into strings (0.1795ms)
+✔ renderUserCard renders the name, email and a button (1.0359ms)
+✔ renderUserCard escapes user-controlled fields (0.3231ms)
+✔ renderUserCard falls back for a missing name and rejects a missing user (0.622ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 353.3055
