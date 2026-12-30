@@ -1,43 +1,55 @@
 # Shared Claude Code setup for a team
 
-This repo is a small example of how a team can share Claude Code instructions through git. It contains a tiny user-directory app with no dependencies (Node 20 or newer) and four config files:
+- A small sample repo showing how a team shares Claude Code instructions through git.
+- A tiny user-directory app in plain JavaScript (ESM), no dependencies, Node 20 or newer.
 
-- `CLAUDE.md` at the root: the rules for every session.
-- `src/api/CLAUDE.md`: extra rules for the API folder.
-- `.claude/rules/frontend-components.md`: rules for files under `src/components/`.
-- `.claude/commands/review-diff.md`: adds the `/review-diff` command.
+## ➤ Run the app
 
-## Run the app
+- `npm test` — run the 17 tests.
+- `npm run check` — syntax-check the source files.
 
-```bash
-npm test          # run the tests (17 of them)
-npm run check     # syntax-check the source files
-```
+## ➤ What is where
 
-## How the config loads
+- `CLAUDE.md` — project instructions for every session.
+- `src/api/CLAUDE.md` — extra rules for the API folder.
+- `.claude/rules/frontend-components.md` — rules for files under `src/components/`.
+- `.claude/commands/review-diff.md` — the `/review-diff` command.
+- `src/api/users.js` — `ApiError` and `createUserService`.
+- `src/components/` — `escape.js`, `Button.js` and `UserCard.js`.
+- `test/` — tests for the code.
+- `scripts/` — instruction-loading logger and verification runner.
+- `evidence/` — verification write-up, hook log, raw outputs and capture cards.
 
-The root `CLAUDE.md` loads when Claude starts. The API `CLAUDE.md` and the frontend rule load only when Claude opens a matching file, and they stay in context for the rest of that session. Loaded files are added together; they don't replace each other.
+## ➤ How the config loads
 
-Keep in mind that these files are guides, not hard rules. If something must never happen, enforce it with permissions or a hook.
+- Root `CLAUDE.md` loads when Claude starts.
+- `src/api/CLAUDE.md` loads when Claude opens a file in `src/api/`.
+- The frontend rule loads when Claude opens a file matching `src/components/**/*.js`.
+- Loaded files add together; they do not replace each other.
+- These files are guides, not hard rules. Use permissions or a hook for anything that must never happen.
 
-## Using `/review-diff`
+## ➤ Using `/review-diff`
 
-```text
-/review-diff              review everything not yet committed
-/review-diff --staged     review staged changes only
-/review-diff src/api      review pending changes under a path
-```
+- `/review-diff` — review everything not yet committed.
+- `/review-diff --staged` — review staged changes only.
+- `/review-diff src/api` — review pending changes under a path.
+- Only a person can start it; Claude cannot run it on its own.
+- It blocks edit tools and pre-approves the read-only commands it needs, so it will not change files.
+- On a clean tree it replies "No pending changes to review." and stops.
+- It is not a security sandbox. Hard limits belong in permissions or a hook.
 
-Only a person can start this command, not Claude. It blocks edit tools and pre-approves the read-only commands it needs, so it can review your diff without changing files. On a clean tree it replies "No pending changes to review." and stops. It is still not a security sandbox, so anything that must be impossible belongs in permissions or a hook.
+## ➤ Did it work?
 
-## Did it work?
+- `npm test` — 17 of 17 passed.
+- `npm run check` — exit 0.
+- Config checks — 25 of 25 passed in real headless Claude Code sessions.
+- They showed only the root file loads at startup, the API file and frontend rule load on demand, and `/review-diff` catches two planted bugs without touching files.
+- Details: [`evidence/VERIFICATION.md`](evidence/VERIFICATION.md).
+- Rerun: `node scripts/verify.mjs` (from a clean working tree, with a logged-in Claude Code CLI).
 
-Yes. `npm test` passes all 17 tests, `npm run check` exits 0, and 25 of 25 automated config checks passed in real Claude Code sessions. The checks showed the root file loading at startup, the API file and frontend rule loading only when a matching file is read, and `/review-diff` catching two planted bugs while leaving the files untouched. Full write-up: [`evidence/VERIFICATION.md`](evidence/VERIFICATION.md).
+## ➤ Docs
 
-To run the checks yourself (clean working tree, logged-in Claude Code CLI):
-
-```bash
-node scripts/verify.mjs
-```
-
-That is the whole setup. If you want the details of every config option, see [Memory and CLAUDE.md](https://code.claude.com/docs/en/memory), [Skills and custom commands](https://code.claude.com/docs/en/skills), and [Settings and permissions](https://code.claude.com/docs/en/settings).
+- Memory and `CLAUDE.md`: <https://code.claude.com/docs/en/memory>
+- Skills and custom commands: <https://code.claude.com/docs/en/skills>
+- Hooks (`InstructionsLoaded`): <https://code.claude.com/docs/en/hooks>
+- Settings and permissions: <https://code.claude.com/docs/en/settings>
