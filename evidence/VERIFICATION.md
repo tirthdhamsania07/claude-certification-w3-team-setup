@@ -61,6 +61,14 @@ The fixture makes two small edits: it removes `escapeHtml()` from the button lab
 | P4 `/review-diff` (diff touches both folders) | `session_start` | `nested_traversal` ← `src/api/users.js` | `path_glob_match` ← `src/components/Button.js` |
 | P5 `/review-diff` (clean tree) | `session_start` | not loaded | not loaded |
 
+## Design notes (why these choices)
+
+- **A runnable sample, not filler files.** The app has tests and real commands, so root `CLAUDE.md` can list exact commands instead of generic advice such as "write clean code".
+- **Short, specific root file.** `CLAUDE.md` is 35 lines. Checkable rules ("escape every dynamic value with `escapeHtml`", "run `npm test` and `npm run check`") change behaviour; vague ones only consume context.
+- **Two ways to scope, for different jobs.** `src/api/CLAUDE.md` follows a folder and lives next to the code. `.claude/rules/frontend-components.md` uses `paths: ["src/components/**/*.js"]`, so the same rule style can later cover component tests or another package without moving files.
+- **Manual-only, read-only command.** A review command should run when asked and leave the tree untouched. `disable-model-invocation` controls who can start it, `disallowed-tools` denies editing tools, and `allowed-tools` pre-approves the read-only tools needed. `allowed-tools` does not restrict anything: unlisted Bash commands fall back to the normal permission flow, and hard guarantees belong in permission deny rules or hooks.
+- **Single-file command instead of a skill.** The workflow fits in one Markdown file, so `.claude/commands/review-diff.md` is enough. Custom commands and skills now share one mechanism; move it to `.claude/skills/review-diff/SKILL.md` only if it needs supporting files.
+
 ## Notes and limits
 
 - **Probe design was corrected once.** In an earlier run, the P2/P3 prompts asked about "the rules for this folder", so the model opened `src/api/CLAUDE.md` and the rule file itself alongside the source file. The rules were followed, but the hook log could not distinguish lazy loading from a manual read. The prompts now allow reading only the trigger file and ask what is *already in context*; the final run is the one recorded here.
